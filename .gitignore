@@ -5,6 +5,7 @@ config/projects.json
 config/tasks.json
 config/notes.md
 config/sessions.json
+config/access-key
 hetzner/
 changes.*.md
 _build_plan/

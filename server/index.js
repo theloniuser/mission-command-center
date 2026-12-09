@@ -3,7 +3,6 @@ import http from 'http'
 import { WebSocket, WebSocketServer } from 'ws'
 import pty from 'node-pty'
 import os from 'os'
-import cors from 'cors'
 import { randomUUID } from 'crypto'
 import { exec, execSync } from 'child_process'
 import { promisify } from 'util'
@@ -20,6 +19,7 @@ import { readConfig, writeConfig } from './configManager.js'
 import { scanAllSessions } from './sessionScanner.js'
 
 import { launchTerminal } from './terminalLauncher.js'
+import { createAccessGuard } from './accessGuard.js'
 import { scanChangelogs } from './changelogScanner.js'
 
 function readEnvKey(keyName) {
@@ -41,7 +41,11 @@ const TILE_COLORS = [
   '#f4a261',
 ]
 
-app.use(cors())
+const accessGuard = createAccessGuard({
+  configDir: CONFIG_DIR,
+  devPort: process.argv.includes('--dev') ? 5173 : null,
+})
+app.use(accessGuard.router)
 app.use(express.json())
 
 // Health check — lets the client distinguish "Access blocked" from "server down"
@@ -314,7 +318,7 @@ const SESSION_TIMEOUT_MS = 600_000  // 10 min — survives typical sleep/wake cy
 const BUFFER_MAX = 500
 const ptySessions = new Map() // terminalId → { ptyProcess, buffer, ws, cleanupTimer }
 
-const wss = new WebSocketServer({ server, path: '/terminal' })
+const wss = new WebSocketServer({ server, path: '/terminal', verifyClient: accessGuard.verifyClient })
 
 // ── Session persistence ───────────────────────────────────
 // Checkpoint sessions to disk so a crash/restart doesn't wipe terminal state.

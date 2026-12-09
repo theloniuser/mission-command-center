@@ -52,6 +52,11 @@ npm run dev
 
 Open `http://localhost:5173/mission-command-center/` — the dashboard loads.
 
+**Using it from another device:** Command Center includes a real terminal, so other devices need an access key.
+Run `npm run build` and `npm run server`, then open `http://<your-computer>:3002/` on the other device and enter
+the key from `config/access-key`. Each browser asks once. To lock every device out again, delete that file and
+restart. If you reach it through your own domain name, list it in the `ALLOWED_HOSTS` environment variable.
+
 Go to **Settings → Projects**, add a project with its local path, and you're running.
 
 ---

@@ -8,7 +8,10 @@ export default defineConfig({
   base: '/mission-command-center/',
   server: {
     port: 5173,
-    host: true,
+    // This computer only: the proxy below would make network visitors look local to the API
+    host: 'localhost',
+    // The API trusts this exact port, so fail clearly instead of moving to the next one
+    strictPort: true,
     proxy: {
       '/api': {
         target: `http://localhost:${API_PORT}`,
