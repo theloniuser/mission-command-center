@@ -276,12 +276,3 @@ startup script or launchd plist (macOS) / systemd service (Linux) / Task Schedul
 - Restart the dev server (`Ctrl+C` then `npm run dev`) after any changes to `config/settings.json`
 
 
-<claude-mem-context>
-# Recent Activity
-
-### Jun 22, 2026
-
-| ID | Time | T | Title | Read |
-|----|------|---|-------|------|
-| #2215 | 9:35 PM | 🔵 | Mission Command Center uses generic ADS favicon | ~175 |
-</claude-mem-context>
